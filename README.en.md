@@ -1,14 +1,14 @@
 # ShapeRelay
 
-[简体中文](README.md) · **English**　 /　 [Robot workcell](examples/abb-irb1600/README.en.md) · [Virtual PLC guide](examples/abb-irb1600/PLC.en.md) · [MCP setup](#mcp) · [Omniverse installation guide](INSTALL.en.md)
+[简体中文](README.md) · [Robot workcell](examples/abb-irb1600/README.en.md) · [Virtual PLC guide](examples/abb-irb1600/PLC.en.md) · [MCP setup](#mcp) · [Omniverse installation guide](INSTALL.en.md)
 
-**Model with Sculta, render and simulate with [NVIDIA Omniverse](https://github.com/NVIDIA-Omniverse).** ShapeRelay lets an AI agent create, revise and render 3D models over MCP. You can also run scripts from a terminal to build editable OpenUSD scenes locally without Blender.
+Model with Sculta, render and simulate with [NVIDIA Omniverse](https://github.com/NVIDIA-Omniverse). ShapeRelay lets an AI agent create, revise and render 3D models over MCP. You can also run scripts from a terminal to build editable OpenUSD scenes locally without Blender.
 
-Start with a dial. Ask an agent to change its pointer, then render the revised design from the same camera. In the [ABB IRB 1600 example](examples/abb-irb1600/README.en.md), a virtual PLC controls a six-axis arm over **Modbus TCP** and checks grip and seating feedback before advancing.
+Start with a dial. Ask an agent to change its pointer, then render the revised design from the same camera. In the [ABB IRB 1600 example](examples/abb-irb1600/README.en.md), a virtual PLC controls a six-axis arm over Modbus TCP and checks grip and seating feedback before advancing.
 
 [![ABB IRB 1600 transfers the workpiece from A to B with two synchronized X-ray views](docs/irb1600-cover.jpg)](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4)
 
-**[Watch or download the 9-second MP4](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4)** · 1080p · 30 fps · 8.8 MB
+[Watch or download the 9-second MP4](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4) · 1080p · 30 fps · 8.8 MB
 
 On the left, the gripper picks up a 1.25 kg cube at A and releases it at B. The two right views track the motor shafts and wrist gears through a translucent shell. All three cameras use the same simulation time.
 

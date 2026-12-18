@@ -1,14 +1,14 @@
 # ShapeRelay · 形桥
 
-**简体中文** · [English](README.en.md)　｜　[机械臂工作站](examples/abb-irb1600/) · [虚拟 PLC 手册](examples/abb-irb1600/PLC.md) · [接入 AI 助手](#mcp) · [Omniverse 安装指南](INSTALL.md)
+[English](README.en.md) · [机械臂工作站](examples/abb-irb1600/) · [虚拟 PLC 手册](examples/abb-irb1600/PLC.md) · [接入 AI 助手](#mcp) · [Omniverse 安装指南](INSTALL.md)
 
-**用 Sculta 建模，用 [NVIDIA Omniverse](https://github.com/NVIDIA-Omniverse) 渲染和仿真。** ShapeRelay 让 AI 助手通过 MCP 创建、修改和渲染 3D 模型。也可以从命令行直接运行脚本，在本地生成可编辑的 OpenUSD 场景，全程无需 Blender。
+用 Sculta 建模，用 [NVIDIA Omniverse](https://github.com/NVIDIA-Omniverse) 渲染和仿真。ShapeRelay 让 AI 助手通过 MCP 创建、修改和渲染 3D 模型。也可以从命令行直接运行脚本，在本地生成可编辑的 OpenUSD 场景，全程无需 Blender。
 
-从一个旋钮开始，试试让 AI 改变指针角度和颜色。再打开 [ABB IRB 1600 工程示例](examples/abb-irb1600/)，看虚拟 PLC 如何通过 **Modbus TCP** 指挥六轴机械臂，等夹持和落座反馈确认后再执行下一步。
+从一个旋钮开始，试试让 AI 改变指针角度和颜色。再打开 [ABB IRB 1600 工程示例](examples/abb-irb1600/)，看虚拟 PLC 如何通过 Modbus TCP 指挥六轴机械臂，等夹持和落座反馈确认后再执行下一步。
 
 [![ABB IRB 1600 从 A 台搬运到 B 台，右侧同步显示半透明外壳下的传动轴和齿轮](docs/irb1600-cover.jpg)](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4)
 
-**[观看或下载 9 秒视频](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4)** · 1080p · 30 fps · 8.8 MB
+[观看或下载 9 秒视频](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4) · 1080p · 30 fps · 8.8 MB
 
 左侧是机械臂从 A 台抓起 1.25 kg 工件、送到 B 台并松爪的全过程。右侧透过半透明外壳，同步观察电机、传动轴和腕端齿轮。
 

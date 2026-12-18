@@ -2,11 +2,11 @@
 
 [English](README.en.md) · [项目首页](../../README.md) · [虚拟 PLC 手册](PLC.md) · [传动依据](TRANSMISSION.html) · [Omniverse 安装指南](../../INSTALL.md)
 
-**先选你想观察的现象。** 看电机和齿轮怎样联动，直接运行独立腕部。要看夹爪能否夹住工件、PLC 如何判断搬运完成或断线后会发生什么，请构建完整工作站。
+看电机和齿轮怎样联动，直接运行独立腕部。要看夹爪能否夹住工件、PLC 如何判断搬运完成或断线后会发生什么，请构建完整工作站。
 
 [![ABB IRB 1600 从 A 台搬运到 B 台，右侧同步显示半透明外壳下的传动轴和齿轮](../../docs/irb1600-cover.jpg)](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4)
 
-**[观看或下载 9 秒视频](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4)** · 1080p · 30 fps · 8.8 MB
+[观看或下载 9 秒视频](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4) · 1080p · 30 fps · 8.8 MB
 
 左侧是机械臂从 A 台抓起 1.25 kg 工件、送到 B 台并松爪的全过程。右侧透过半透明外壳，同步观察电机、传动轴和腕端齿轮。
 
