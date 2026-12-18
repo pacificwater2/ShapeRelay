@@ -1,10 +1,16 @@
 # ShapeRelay
 
-[简体中文](README.md) · **English**　 /　 [Robot workcell](examples/abb-irb1600/README.en.md) · [Virtual PLC guide](examples/abb-irb1600/PLC.en.md) · [MCP setup](#mcp)
+[简体中文](README.md) · **English**　 /　 [Robot workcell](examples/abb-irb1600/README.en.md) · [Virtual PLC guide](examples/abb-irb1600/PLC.en.md) · [MCP setup](#mcp) · [Omniverse installation guide](INSTALL.en.md)
 
 **Model with Sculta, render and simulate with [NVIDIA Omniverse](https://github.com/NVIDIA-Omniverse).** ShapeRelay lets an AI agent create, revise and render 3D models over MCP. You can also run scripts from a terminal to build editable OpenUSD scenes locally without Blender.
 
 Start with a dial. Ask an agent to change its pointer, then render the revised design from the same camera. In the [ABB IRB 1600 example](examples/abb-irb1600/README.en.md), a virtual PLC controls a six-axis arm over **Modbus TCP** and checks grip and seating feedback before advancing.
+
+[![ABB IRB 1600 transfers the workpiece from A to B with two synchronized X-ray views](docs/irb1600-cover.jpg)](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4)
+
+**[Watch or download the 9-second MP4](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4)** · 1080p · 30 fps · 8.8 MB
+
+On the left, the gripper picks up a 1.25 kg cube at A and releases it at B. The two right views track the motor shafts and wrist gears through a translucent shell. All three cameras use the same simulation time.
 
 | Original | Same camera, revised pointer |
 | --- | --- |
@@ -22,8 +28,6 @@ Both images come from [the same 12-part dial](examples/dial.sculta). Each job re
 | [**OVUI**](https://github.com/NVIDIA-Omniverse/ovui) | Opens a USD inspector for scene hierarchy and properties with `shaperelay.cmd view` | [app.py](shaperelay/app.py) |
 
 ## Engineering example · ABB IRB 1600
-
-[![Wrist transmission study](docs/wrist.png)](examples/abb-irb1600/README.en.md)
 
 The **standalone wrist** has 85 illustrative parts. Watch the motors, pulleys, concentric shafts and bevel gears in a 10-second loop. Pause, orbit or zoom at any time. You need the RTX environment only. No vendor CAD or PLC is required.
 
@@ -43,6 +47,8 @@ The **full workcell** uses separately obtained ABB STEP files. Jog six axes or l
 This chart comes from a PLC integration run. Green bars mark detected grips and the orange line tracks estimated J2 torque against simulation time. Automatic replay is separate from the controller and sends no PLC commands.
 
 ## Quick start
+
+**[Installation guide](INSTALL.en.md)** · Choose `-ModelOnly` for USD export, the default setup for OVStage, OVRTX and the OVUI viewer, or `-Workcell` to add OVPhysX, PhysX USD schemas, CAD import and the virtual PLC.
 
 Tested on Windows x64. Install [uv](https://docs.astral.sh/uv/) and run PowerShell from the repository root. Setup uses Python 3.13, verifies the [Sculta 0.4.7](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7) download and isolates modeling and rendering in separate environments.
 

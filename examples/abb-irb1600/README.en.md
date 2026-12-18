@@ -1,10 +1,16 @@
 # ABB IRB 1600 · Wrist and workcell simulation
 
-[简体中文](README.md) · [Project home](../../README.en.md) · [Virtual PLC guide](PLC.en.md) · [Transmission references](TRANSMISSION.html)
+[简体中文](README.md) · [Project home](../../README.en.md) · [Virtual PLC guide](PLC.en.md) · [Transmission references](TRANSMISSION.html) · [Omniverse installation guide](../../INSTALL.en.md)
 
 **Choose what to observe.** Run the standalone wrist to see the motors and gears move together. Build the full workcell to test whether the gripper holds the load, how the PLC confirms a transfer and what happens if communication drops.
 
-![Wrist transmission](../../docs/wrist.png)
+[![ABB IRB 1600 transfers the workpiece from A to B with two synchronized X-ray views](../../docs/irb1600-cover.jpg)](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4)
+
+**[Watch or download the 9-second MP4](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4)** · 1080p · 30 fps · 8.8 MB
+
+On the left, the gripper picks up a 1.25 kg cube at A and releases it at B. The two right views track the motor shafts and wrist gears through a translucent shell. All three cameras use the same simulation time.
+
+This clip uses the outbound leg of the OVPhysX transfer in [physics.py](physics.py). The two close-ups show a kinematic illustration. The standalone wrist loop below is a separate animation.
 
 ## Standalone wrist without vendor CAD
 

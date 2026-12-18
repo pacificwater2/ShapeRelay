@@ -1,10 +1,16 @@
 # ShapeRelay · 形桥
 
-**简体中文** · [English](README.en.md)　｜　[机械臂工作站](examples/abb-irb1600/) · [虚拟 PLC 手册](examples/abb-irb1600/PLC.md) · [接入 AI 助手](#mcp)
+**简体中文** · [English](README.en.md)　｜　[机械臂工作站](examples/abb-irb1600/) · [虚拟 PLC 手册](examples/abb-irb1600/PLC.md) · [接入 AI 助手](#mcp) · [Omniverse 安装指南](INSTALL.md)
 
 **用 Sculta 建模，用 [NVIDIA Omniverse](https://github.com/NVIDIA-Omniverse) 渲染和仿真。** ShapeRelay 让 AI 助手通过 MCP 创建、修改和渲染 3D 模型。也可以从命令行直接运行脚本，在本地生成可编辑的 OpenUSD 场景，全程无需 Blender。
 
 从一个旋钮开始，试试让 AI 改变指针角度和颜色。再打开 [ABB IRB 1600 工程示例](examples/abb-irb1600/)，看虚拟 PLC 如何通过 **Modbus TCP** 指挥六轴机械臂，等夹持和落座反馈确认后再执行下一步。
+
+[![ABB IRB 1600 从 A 台搬运到 B 台，右侧同步显示半透明外壳下的传动轴和齿轮](docs/irb1600-cover.jpg)](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4)
+
+**[观看或下载 9 秒视频](https://raw.githubusercontent.com/pacificwater2/ShapeRelay/main/docs/irb1600-transfer.mp4)** · 1080p · 30 fps · 8.8 MB
+
+左侧是机械臂从 A 台抓起 1.25 kg 工件、送到 B 台并松爪的全过程。右侧透过半透明外壳，同步观察电机、传动轴和腕端齿轮。
 
 | 初版 | 保留机位，修改指针 |
 | --- | --- |
@@ -22,8 +28,6 @@
 | [**OVUI**](https://github.com/NVIDIA-Omniverse/ovui) | 通过 `shaperelay.cmd view` 打开 USD 查看器，检查场景层级和属性 | [app.py](shaperelay/app.py) |
 
 ## 工程示例 · ABB IRB 1600
-
-[![独立建模的腕部传动机构](docs/wrist.png)](examples/abb-irb1600/)
 
 **独立腕部演示**包含 85 个示意零件。安装 RTX 环境即可观察电机、带轮、同轴传动轴及腕端齿轮的联动。10 秒自动循环，支持暂停、旋转和缩放。无需原厂 CAD 或 PLC。
 
@@ -43,6 +47,8 @@
 一次实际运行的仿真日志。绿色区间表示工件被判定为已夹持，橙线是 J2 估算力矩。横轴是仿真时间。完整工作站的自动回放与 PLC 控制相互独立，回放不会发出控制命令。
 
 ## 快速开始
+
+**[安装指南](INSTALL.md)** · 只导出 USD 选 `-ModelOnly`。默认安装包含 OVStage、OVRTX 和 OVUI 查看器。使用 `-Workcell` 还会装好 OVPhysX、PhysX 场景定义、CAD 工具和虚拟 PLC 依赖。
 
 目前在 Windows x64 上测试。安装 [uv](https://docs.astral.sh/uv/)，在仓库根目录打开 PowerShell。安装脚本使用 Python 3.13，下载并校验 [Sculta 0.4.7](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7)，将建模和渲染依赖装入不同虚拟环境。
 
