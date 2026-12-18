@@ -1,127 +1,117 @@
 # ShapeRelay · 形桥
 
-**用 [NVIDIA Omniverse](https://github.com/NVIDIA-Omniverse) 和 Sculta 在本地建模、渲染与仿真。**<br>
-**Model, render and simulate locally with NVIDIA Omniverse and Sculta.**
+**简体中文** · [English](README.en.md)　｜　[机械臂工作站](examples/abb-irb1600/) · [虚拟 PLC 手册](examples/abb-irb1600/PLC.md) · [接入 AI 助手](#mcp)
 
-[纯中文说明](README.zh-CN.md) · [机械臂示例 / Robot demo](examples/abb-irb1600/) · [MCP 接入 / MCP setup](#mcp)
+**用 Sculta 建模，用 [NVIDIA Omniverse](https://github.com/NVIDIA-Omniverse) 渲染和仿真。** ShapeRelay 让 AI 助手通过 MCP 创建、修改和渲染 3D 模型。也可以从命令行直接运行脚本，在本地生成可编辑的 OpenUSD 场景，全程无需 Blender。
 
-给 AI 助手一句指令，或在命令行运行脚本，ShapeRelay 就能用 Sculta 建模、生成可编辑的 OpenUSD 场景，再用 NVIDIA Omniverse 库渲染。AI 助手通过 MCP 调用这些功能，全程无需 Blender。
+从一个旋钮开始，试试让 AI 改变指针角度和颜色。再打开 [ABB IRB 1600 工程示例](examples/abb-irb1600/)，看虚拟 PLC 如何通过 **Modbus TCP** 指挥六轴机械臂，等夹持和落座反馈确认后再执行下一步。
 
-Describe a part to an AI agent over MCP or run a script from the command line. ShapeRelay builds geometry with Sculta, creates an editable OpenUSD scene and renders it with NVIDIA Omniverse libraries. No Blender installation is required.
-
-## NVIDIA Omniverse 库 · Libraries in use
-
-| 库 · Library | 在 ShapeRelay 中的用途 | Role in ShapeRelay | 代码 · Code |
-| --- | --- | --- | --- |
-| [**OVStage**](https://github.com/NVIDIA-Omniverse/ovstage) | 加载 OpenUSD 场景，按时间更新腕部零件的姿态。 | Loads OpenUSD scenes and updates wrist part transforms as the animation plays. | [`rtx.py`](examples/abb-irb1600/rtx.py) |
-| [**OVRTX**](https://github.com/NVIDIA-Omniverse/ovrtx) | 从场景相机渲染 PNG 预览和交互画面。 | Renders PNG previews and interactive views from the scene camera. | [`worker.py`](shaperelay/worker.py) |
-| [**OVPhysX**](https://nvidia-omniverse.github.io/PhysX/ovphysx/latest/ovphysx_overview.html) | 在 ABB 完整工作站中模拟工件的重力、接触和摩擦。 | Simulates gravity, contact and friction on the workpiece in the full ABB workcell. | [`physics.py`](examples/abb-irb1600/physics.py) |
-| [**OVUI**](https://github.com/NVIDIA-Omniverse/ovui) | 通过 `shaperelay.cmd view` 打开 USD 查看器，检查场景层级和属性。 | Opens the USD viewer with `shaperelay.cmd view` to inspect the scene hierarchy and properties. | [`app.py`](shaperelay/app.py) |
-
-## 从脚本到渲染图 · From script to render
-
-| 初版 · Original | 修改指针后 · Revised pointer |
+| 初版 | 保留机位，修改指针 |
 | --- | --- |
-| ![橙色指针 · Orange pointer](docs/dial.png) | ![蓝色指针 · Blue pointer](docs/blue.png) |
+| ![橙色指针](docs/dial.png) | ![蓝色指针](docs/blue.png) |
 
-两张图来自[同一个由 12 个零件组成的旋钮](examples/dial.sculta)。AI 助手可以读回第一版脚本，改变指针的角度和颜色，再用原机位渲染。两版脚本都会保留。
+两张图来自[同一个由 12 个零件组成的旋钮](examples/dial.sculta)。每次调用都保留源脚本、机位和输出文件，可以随时读回旧版继续修改。
 
-Both renders use [the same 12-part dial](examples/dial.sculta). An agent can retrieve the first script, change the pointer angle and color, then render again from the same camera. Both scripts remain available for editing.
+## NVIDIA Omniverse 在哪里用到
 
-## 快速开始 · Quick start
+| 库 | 在 ShapeRelay 中的用途 | 调用位置 |
+| --- | --- | --- |
+| [**OVStage**](https://github.com/NVIDIA-Omniverse/ovstage) | 加载 OpenUSD 场景，按动画时间或关节反馈更新零件姿态 | [rtx.py](examples/abb-irb1600/rtx.py) |
+| [**OVRTX**](https://github.com/NVIDIA-Omniverse/ovrtx) | 从场景相机渲染 PNG 和交互画面。工作站将同一姿态的外壳与内部画面叠加，实现可调透视 | [worker.py](shaperelay/worker.py) |
+| [**OVPhysX**](https://nvidia-omniverse.github.io/PhysX/ovphysx/latest/ovphysx_overview.html) | 在完整工作站中计算工件受重力、接触、静摩擦和动摩擦影响后的运动 | [physics.py](examples/abb-irb1600/physics.py) |
+| [**OVUI**](https://github.com/NVIDIA-Omniverse/ovui) | 通过 `shaperelay.cmd view` 打开 USD 查看器，检查场景层级和属性 | [app.py](shaperelay/app.py) |
 
-在 Windows x64 上安装 [uv](https://docs.astral.sh/uv/)，从仓库根目录打开 PowerShell。安装脚本使用 Python 3.13，下载并校验 [Sculta 0.4.7](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7)，再将依赖安装到本地虚拟环境。
+## 工程示例 · ABB IRB 1600
 
-On Windows x64, install [uv](https://docs.astral.sh/uv/) and open PowerShell at the repository root. Setup uses Python 3.13, verifies the Sculta 0.4.7 download and installs dependencies in local virtual environments.
+[![独立建模的腕部传动机构](docs/wrist.png)](examples/abb-irb1600/)
 
-**只生成模型，无需 RTX · Model only, no RTX required**
+**独立腕部演示**包含 85 个示意零件。安装 RTX 环境即可观察电机、带轮、同轴传动轴及腕端齿轮的联动。10 秒自动循环，支持暂停、旋转和缩放。无需原厂 CAD 或 PLC。
+
+**完整工作站**使用另行取得的 ABB STEP 文件。可以手动操控六轴，也可以接入本机虚拟 PLC，观察一块 1.25 kg 工件从 A 台送往 B 台再返回的全过程。
+
+| 能做什么 | 怎么验证 |
+| --- | --- |
+| [虚拟 PLC 与 Modbus TCP](examples/abb-irb1600/PLC.md) | 单步、搬运一次或往返一次。监视心跳、命令应答、工件夹持和落座。可让另一个本机客户端接管指令写入 |
+| [接触与摩擦](examples/abb-irb1600/README.md#physics) | OVPhysX 以 120 Hz 推进刚体仿真，夹爪和支承座与工件接触。观察合爪、抬升、搬运与松爪后的工件位置 |
+| [力矩与传动](examples/abb-irb1600/README.md#drives) | 点动 J1–J6，查看估算关节力矩、电机转速、等效电流和功率，比较不同齿隙下的响应 |
+| [碰撞与联锁](examples/abb-irb1600/README.md#checks) | 检查 58 对几何体，试验防护门、模拟急停、过载、超速、作业区越界和断线后的复位行为 |
+| [零件与透视](examples/abb-irb1600/README.md#explore) | 浏览 24 个 STEP 实体和 724 件传动示意零件，选择关节、拖动分解滑杆、调节外壳透明度 |
+| [记录与复测](examples/abb-irb1600/README.md#tests) | 保存姿态，按仿真步记录 CSV，重跑抓放、动力学、通信和传动试验 |
+
+[![虚拟 PLC 往返记录，夹爪开度、夹持反馈与 J2 估算力矩](docs/cycle-zh.png)](examples/abb-irb1600/PLC.md)
+
+一次实际运行的仿真日志。绿色区间表示工件被判定为已夹持，橙线是 J2 估算力矩。横轴是仿真时间。完整工作站的自动回放与 PLC 控制相互独立，回放不会发出控制命令。
+
+## 快速开始
+
+目前在 Windows x64 上测试。安装 [uv](https://docs.astral.sh/uv/)，在仓库根目录打开 PowerShell。安装脚本使用 Python 3.13，下载并校验 [Sculta 0.4.7](https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7)，将建模和渲染依赖装入不同虚拟环境。
+
+**只生成模型，无需 RTX**
 
 ```powershell
 .\setup.ps1 -ModelOnly
 .\shaperelay.cmd make examples\dial.sculta --name dial --usd-only
 ```
 
-**生成模型和 RTX 预览 · Model and render with RTX**
+**渲染旋钮并启动腕部演示**
 
-需要兼容的 NVIDIA RTX 显卡。首次安装会下载较大的运行库，首次渲染还需要等待着色器初始化。
-
-Use a compatible NVIDIA RTX GPU. The runtime downloads are large, and the first render may take longer while shaders initialize.
+需要兼容的 NVIDIA RTX 显卡。首次安装会下载较大的运行库，第一次渲染需要等待着色器初始化。
 
 ```powershell
 .\setup.ps1
 .\shaperelay.cmd make examples\dial.sculta --name dial --width 1440 --height 1080 --azimuth 18 --elevation 39 --zoom 1.22 --steps 36
+.\.venv\Scripts\python.exe -X utf8 examples\abb-irb1600\wrist_demo.py
 ```
 
-每次运行都会打印 JSON，并在 `_output/shaperelay/` 下创建独立目录。<br>
-Each run prints JSON and creates its own folder under `_output/shaperelay/`.
+**运行虚拟 PLC** 需要先按[工作站说明](examples/abb-irb1600/README.md#build)完成整机构建。关闭已有工作站，运行下面的命令。等心跳更新后点「使能」→「往返一次」。
 
-| 文件 · File | 用途 | Purpose |
-| --- | --- | --- |
-| `model.sculta` | 修改建模脚本 | Edit the source script |
-| `asset.usd` | 将零件引入其他场景 | Reference the asset in another scene |
-| `model.usd` | 打开带相机和灯光的场景 | Open the scene with camera and lighting |
-| `model.png` | 查看启用渲染时生成的图片 | Inspect the preview when rendering is enabled |
-| `model.glb` · `result.json` | 复用网格，查看任务记录 | Reuse the mesh and inspect job metadata |
+```powershell
+.\examples\abb-irb1600\Start-PLC.cmd
+```
 
-**用 OVUI 查看场景 · Inspect the scene with OVUI**
+### 输出与查看
 
-安装 RTX 环境后，将 `<job>` 换成命令输出中的任务编号。<br>
-After installing the RTX environment, replace `<job>` with the job ID from the command output.
+每个建模任务都会打印 JSON，在 `_output/shaperelay/<job>/` 下保留一份独立结果。将 `<job>` 替换为任务编号。
+
+| 文件 | 用途 |
+| --- | --- |
+| `model.sculta` | 继续修改的建模脚本 |
+| `asset.usd` | 可引入其他场景的模型与材质 |
+| `model.usd` | 带灯光和相机的场景 |
+| `model.png` | 启用 RTX 渲染时的预览 |
+| `model.glb`、`result.json` | 中间网格、尺寸、机位和任务记录 |
 
 ```powershell
 .\shaperelay.cmd view "_output\shaperelay\<job>\model.usd"
 ```
 
 <a id="mcp"></a>
-## 接入 AI 助手 · Connect an AI agent
+## 接入 AI 助手
 
-通过 `shaperelay.cmd mcp` 启动本地服务。使用 Codex 时，在仓库根目录运行一次以下命令即可注册。<br>
-Start the local server with `shaperelay.cmd mcp`. For Codex, register the entry point once from the repository root.
+用 `shaperelay.cmd mcp` 启动本地标准输入输出服务。若使用 Codex，只需在仓库根目录注册一次。
 
 ```powershell
 codex mcp add shaperelay -- "$PWD\.model-env\Scripts\python.exe" -X utf8 "$PWD\shaperelay\app.py" mcp
 ```
 
 > 用 ShapeRelay 做一个直径 60 mm 的铝合金旋钮，加一条蓝色指针。渲染俯视图，再把指针旋转 45 度，用相同机位渲染第二版。
->
-> Use ShapeRelay to make a 60 mm aluminum knob with a blue pointer. Render it from above. Then rotate the pointer 45 degrees and render a second version from the same camera.
 
-| 工具 · Tool | 用途 | Purpose |
-| --- | --- | --- |
-| `sculta_spec` | 查询本机建模语法 | Read the installed modeling grammar |
-| `model_render` | 执行完整脚本，设 `render=false` 可跳过渲染 | Build a script and optionally skip rendering with `render=false` |
-| `model_source` | 按任务编号读取脚本和机位 | Retrieve source and camera settings by job ID |
-| `release_gpu` | 立即关闭空闲的渲染进程 | Shut down the idle renderer immediately |
+| 工具 | 用途 |
+| --- | --- |
+| `sculta_spec` | 查询已安装版本的建模语法 |
+| `model_render` | 执行完整脚本。设 `render=false` 可跳过渲染 |
+| `model_source` | 按任务编号读回脚本和机位 |
+| `release_gpu` | 立即释放空闲渲染进程 |
 
-AI 编写 Sculta-Pipe 脚本，Sculta 导出 GLB，Python 创建以米为单位、Y 轴向上的 OpenUSD 场景。加载 OVStage 和 OVRTX 的独立渲染进程按顺序处理渲染请求，空闲 120 秒后退出。MCP 使用本地标准输入输出。脚本的文件导入功能已禁用，请只运行可信代码。
+AI 编写 Sculta-Pipe 脚本，Sculta 导出 GLB，Python 写入以米为单位、Y 轴向上的 OpenUSD 场景。渲染进程串行处理任务，空闲 120 秒后退出。Sculta 脚本的文件导入功能已禁用，请只运行可信代码。
 
-The agent writes Sculta-Pipe scripts. Sculta exports GLB and Python creates Y-up OpenUSD scenes in meters. A separate worker running OVStage and OVRTX renders one job at a time and exits after 120 idle seconds. MCP uses local stdio. Sculta file imports are disabled. Run only trusted code.
-
-## 工程示例 · ABB IRB 1600
-
-[![腕部传动示意 · Wrist transmission study](docs/wrist.png)](examples/abb-irb1600/)
-
-[机械臂示例](examples/abb-irb1600/)包含一个独立建模的 85 件腕部传动机构。独立演示只需 OVStage 和 OVRTX，无需 OVPhysX 或原厂 CAD。安装 RTX 环境后，用下方命令即可观看 10 秒循环动画，随时暂停、旋转或缩放。
-
-The [robot demo](examples/abb-irb1600/) includes an independently modeled wrist with 85 parts. The standalone demo uses OVStage and OVRTX without OVPhysX or vendor CAD. After installing the RTX environment, run the command below to start a 10-second loop. Pause, orbit or zoom at any time.
-
-```powershell
-.\.venv\Scripts\python.exe -X utf8 examples\abb-irb1600\wrist_demo.py
-```
-
-完整工作站需另行获取 CAD 文件，支持外壳透视、手动关节控制、OVPhysX 抓放仿真和本地 Modbus TCP 仿真。内部传动结构与耦合关系为教学示意，项目不提供实机控制。
-
-The optional full workcell requires separately obtained CAD files. It adds X-ray views, joint controls, OVPhysX pick-and-place simulation and local Modbus TCP simulation. Transmission geometry and coupling are illustrative. The project provides no hardware control.
-
-## 功能范围与测试 · Scope and tests
-
-目前覆盖脚本建模、基础 PBR 材质、场景装配和渲染。尚未支持雕刻、角色绑定或复杂贴图网络。仅在 Windows x64 上测试过。
-
-ShapeRelay covers scripted modeling, basic PBR materials, scene assembly and rendering. Sculpting, character rigging and complex texture networks are outside its scope. Only Windows x64 has been tested.
+## 测试与适用范围
 
 ```powershell
 .\.model-env\Scripts\python.exe -X utf8 shaperelay\test_mcp.py
 .\.venv\Scripts\python.exe -X utf8 examples\abb-irb1600\wrist_demo.py --test
 ```
 
-[第三方来源与许可说明 · Third-party notices](NOTICE.md)
+本项目覆盖脚本建模、基础 PBR 材质、装配、渲染与工程仿真，尚未支持雕刻、角色绑定或复杂贴图网络。机械臂内部结构和力矩参数用于教学。虚拟 PLC 只连接本机，未接入实体机器人或硬件 PLC。软件联锁不具备工业安全认证。
+
+[工作站测试记录](examples/abb-irb1600/README.md#tests) · [第三方来源与许可](NOTICE.md)
