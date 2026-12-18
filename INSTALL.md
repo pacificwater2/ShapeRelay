@@ -2,11 +2,10 @@
 
 [English](INSTALL.en.md) · [项目首页](README.md) · [完整工作站](examples/abb-irb1600/README.md#build)
 
-**想先看机械臂动起来，选第二种安装。** 想试夹持摩擦或虚拟 PLC，选第三种。每条命令都会安装所需的建模工具，任选一条即可。
+两种安装方案都使用 NVIDIA RTX 渲染。默认安装可渲染图像并运行腕部传动演示。完整工作站还支持 OVPhysX 物理抓放和虚拟 PLC。
 
 | 目标 | PowerShell 命令 | 安装内容 |
 | --- | --- | --- |
-| 只建模、导出 USD | `.\setup.ps1 -ModelOnly` | Sculta、OpenUSD、MCP，无需 RTX |
 | 渲染、查看 USD、播放腕部 | `.\setup.ps1` | 建模工具、OVStage、OVRTX 和 OVUI 查看器组件 |
 | 物理抓放、完整工作站、虚拟 PLC | `.\setup.ps1 -Workcell` | 上述全部、OVPhysX、PhysX 场景定义、碰撞库、Modbus TCP 和 CAD 工具 |
 
@@ -47,23 +46,17 @@ uv --version
 
 ## 3. 验证安装
 
-**所有模式**都可以生成旋钮。输出应包含 12 个零件、`asset.usd` 和 `model.usd` 的路径。
+先检查两个环境的依赖和三个 Omniverse 库的版本。旋钮命令应输出 12 个零件和图片路径，打开 `model.png` 可看到 OVRTX 渲染的 1280 × 960 图像。最后一条命令启动腕部传动演示。
 
 ```powershell
 uv pip check --python .\.model-env\Scripts\python.exe
-.\shaperelay.cmd make examples\dial.sculta --name dial --usd-only
-```
-
-**渲染模式和完整模式**再运行以下命令。检查三个库的版本，生成 RTX 图片并启动独立腕部演示。首次运行可能需要等待着色器初始化。
-
-```powershell
 uv pip check --python .\.venv\Scripts\python.exe
 .\.venv\Scripts\python.exe -c "from importlib.metadata import version; print({p: version(p) for p in ('ovstage', 'ovrtx', 'ovui')})"
-.\shaperelay.cmd make examples\dial.sculta --name dial-rtx
+.\shaperelay.cmd make examples\dial.sculta --name dial
 .\.venv\Scripts\python.exe -X utf8 examples\abb-irb1600\wrist_demo.py
 ```
 
-**完整模式**可先验证物理仿真，无需 ABB CAD。运行下方命令会生成本地接触场景并覆盖测试轨迹。工件中心应从约 200 mm 上升到 467 mm，经过 B 台再回到 A 台。
+完整模式可先验证物理仿真，无需 ABB CAD。运行下方命令会生成本地接触场景并覆盖测试轨迹。工件中心应从约 200 mm 上升到 467 mm，经过 B 台再回到 A 台。
 
 ```powershell
 uv pip check --python .\.cad-env\Scripts\python.exe
@@ -74,7 +67,7 @@ uv pip check --python .\.cad-env\Scripts\python.exe
 
 ## 常见问题
 
-- **找不到 uv**。重新打开 PowerShell，确认 `uv --version` 能输出版本。
-- **下载中断**。确认可以访问 GitHub、PyPI 和包下载站点，再运行原安装命令。使用本地缓存时，`UV_FIND_LINKS` 可指向一个存放可信 wheel 文件的目录。
-- **缺少 PhysX 场景定义**。更新仓库后，重新运行 `.\setup.ps1 -Workcell`。只安装 `ovphysx` 会缺少本示例需要的 `physx-usd-schemas`。OVPhysX 与 OVStage 必须使用匹配版本。
-- **RTX 启动失败**。用 `nvidia-smi` 检查显卡和驱动，核对 [OVRTX 系统要求](https://github.com/NVIDIA-Omniverse/ovrtx)，并查看报错指向的 `rtx.log`。只需导出模型时可使用 `--usd-only`。
+- 找不到 uv。重新打开 PowerShell，确认 `uv --version` 能输出版本。
+- 下载中断。确认可以访问 GitHub、PyPI 和包下载站点，再运行原安装命令。使用本地缓存时，`UV_FIND_LINKS` 可指向一个存放可信 wheel 文件的目录。
+- 缺少 PhysX 场景定义。更新仓库后，重新运行 `.\setup.ps1 -Workcell`。只安装 `ovphysx` 会缺少本示例需要的 `physx-usd-schemas`。OVPhysX 与 OVStage 必须使用匹配版本。
+- RTX 启动失败。用 `nvidia-smi` 检查显卡和驱动，核对 [OVRTX 系统要求](https://github.com/NVIDIA-Omniverse/ovrtx)，并查看报错指向的 `rtx.log`。

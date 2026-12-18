@@ -35,5 +35,10 @@ try {
     Install-RelayEnvironment '.model-env' $model
     if (-not $ModelOnly) { Install-RelayEnvironment '.venv' $rtx }
     if ($Workcell) { Install-RelayEnvironment '.cad-env' @('cad') }
-    Write-Host 'ShapeRelay installed. Try .\shaperelay.cmd make examples\dial.sculta --usd-only'
+    if ($ModelOnly) {
+        Write-Host 'USD export ready. Try .\shaperelay.cmd make examples\dial.sculta --name dial --usd-only'
+    } else {
+        Write-Host 'Render your first image with NVIDIA Omniverse (OVStage + OVRTX):'
+        Write-Host '.\shaperelay.cmd make examples\dial.sculta --name dial'
+    }
 } finally { Pop-Location }
