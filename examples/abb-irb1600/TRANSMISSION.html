@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRB 1600 · 传动试验依据</title>
+<style>
+body{background:#10171f;color:#dfebf4;font:16px/1.8 "Microsoft YaHei UI",sans-serif;max-width:1040px;margin:auto;padding:4vw}a,b,small{color:#67e0cd}
+h1,h2{line-height:1.35;color:white}h2{margin-top:2em}small{letter-spacing:2px}
+aside,pre{padding:16px 24px;background:#1d2933}aside{border-left:3px solid #ffbd63}strong{color:#ffbd63}
+td,th{padding:9px 14px;text-align:left;border-bottom:1px solid #384753}table{width:100%;border-collapse:collapse}pre{font:15px/1.85 Consolas,monospace;overflow:auto}figure{margin:16px 0}img{display:block;width:100%}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}figcaption{color:#b0c1cf;padding-top:6px}
+</style>
+<small>SHAPERELAY　 /　 IRB 1600　 /　 DRIVE TRAIN</small>
+<h1>从电机到手腕，哪些数据能核实</h1>
+<aside>标准 IRB 1600，项目按 10 kg、1.45 m 运行。使用公开论文样机的总比，未核验具体序列号、供应商或硬件版本。腕部为独立的运动学剖视模型，接入相同关节坐标。其内部尺寸、分级、齿数与耦合系数均为建模假设。<strong>不用于选件、加工、维修或配置真实控制器。</strong></aside>
+<p>构建完整工作站后，双击 Start-Wrist.cmd 自动循环播放腕部轴系。底部「外壳透视」或 X 键切换显示，向右拖动透明度滑杆可以看清内部。如需手动操作，点右上角「高级控制」。先选「全轴系」「带轮端」或「腕端」，再选择 J4、J5 或 J6。点击使能和 ±12°，或在右侧拖动关节。J5 用金色，J6 用青色。工具端和带轮都有转向标记。较高转速会在显示器上产生视觉倒转，以转数与 rpm 数值为准。点「返回整机」退出特写。</p>
+
+<h2>01　总减速比与力矩常数</h2>
+<p><a href="https://lirias.kuleuven.be/retrieve/aeab1c07-6c27-4cd9-a20e-58fb4754f53e#page=2">Paes 等，Procedia CIRP 15，2014，第 106 页表 1</a>。研究者在 IRB1600‑1.45m 上利用旋变测定总传动比。论文说明力矩常数由 ABB 提供，传动细节未公开。未查到足以将该样机限定为本项目 10 kg、SAMP 版本的资料。表内为总比的绝对值，不能由此反推唯一的齿数或方向。</p>
+<table><tr><th>轴</th><th>电机转数 / 关节转数</th><th>力矩常数 N·m/A rms</th><th>画面中的等效分级</th></tr>
+<tr><td>J1、J2</td><td>130</td><td>0.64</td><td>3 × 43.333…</td></tr>
+<tr><td>J3</td><td>104</td><td>0.70</td><td>3 × 34.666…</td></tr>
+<tr><td>J4</td><td>60.1</td><td>0.47</td><td>3 × 20.033…</td></tr>
+<tr><td>J5</td><td>66.8</td><td>0.47</td><td>2 × 33.4</td></tr>
+<tr><td>J6</td><td>64.1</td><td>0.47</td><td>2 × 32.05</td></tr></table>
+<p>J1–J4 局部模型仅展示一对 20/60 齿的示例输入轮，未公开的后续减速级由等效约束表示。J5、J6 原零件目录、局部剖视与拆解仍为独立的等径轮示例。请在「腕部轴系」中查看完整链路。此视图会隐藏原局部件和干涉视线的壳体，85 个轴系部件沿上臂到腕部的关节坐标展开，未对原厂内腔做装配验证。</p>
+<h2>02　原厂图纸的边界</h2>
+<ul><li>ABB 3HAC026660-001 AJ 版的<a href="https://carolinamotioncontrols.com/content/abb-robotics/IRB-1660ID/ABB-IRB-1660ID-Manual.pdf#page=197">第 197 页</a>给出管轴接口与腕部配合图，<a href="https://carolinamotioncontrols.com/content/abb-robotics/IRB-1660ID/ABB-IRB-1660ID-Manual.pdf#page=286">第 286 页</a>与<a href="https://carolinamotioncontrols.com/content/abb-robotics/IRB-1660ID/ABB-IRB-1660ID-Manual.pdf#page=308">第 308 页</a>给出两条同步带的布置。第 308 页标注 J6 电机小带轮直径 24.07 mm。图中没有标明节圆直径、带齿数或完整轴系。示例中 J5 也沿用此尺寸，用 48.14 mm 作为两只大轮的假设直径。</li>
+<li><a href="https://www.uzivatelskadokumentace.cz/Robots/Articulated%20robots/IRB%201600%201660/en/3HAC049104-001.pdf#page=13">备件目录 3HAC049104-001 第 13–14 页</a>列出 SAMP 与 Premium Stephan 的配套表。当前选用 SAMP 示例。3HAC039802-001、3HAC039803-001 是关联总成号。3HAC061146-003 是腕部备件号。完整构建会生成 service/sources.html。备件镜像可能跳转至 ABB 知识库。</li>
+<li><a href="https://carolinamotioncontrols.com/content/abb-robotics/IRB-1660ID/ABB-IRB-1660ID-Manual.pdf#page=329">第 329 页</a>说明 J3–J6 减速器的维护限制。公开备件表不足以确认内部齿轮型式、轴承型号、背隙、刚度或润滑损失。</li>
+<li><a href="https://patents.google.com/patent/US7849761B2/en">腕部传动专利 US7849761B2</a>展示了管轴、传动换向及转动补偿的技术思路。没有证据把该方案直接对应到 IRB 1600，下面的轴系是独立设计。</li></ul>
+<h2>03　腕部等效模型</h2>
+<p>用 q 表示相对关节角，m 表示相对电机角。以下符号方向按模型局部坐标选取，角度单位相同，忽略机械零偏。外管与内轴分别由 2∶1 开式带传动带动，接口为两对 24/24 直齿轮，腕端为三对 18/18 简化锥齿轮。末端采用等效减速级。管轴相对 J4 旋转，工具横轴还需扣除 J5 的摆动。</p>
+<pre>m1 = −130 q1       m2 = 130 q2       m3 = −104 q3
+m4 = −60.1 q4
+m5 = 2 q4 + 66.8 q5
+m6 = 2 q4 + 2 q5 − 64.1 q6
+
+q5 = (m5 / 2 − q4) / 33.4
+q6 = (q5 − (m6 / 2 − q4)) / 32.05</pre>
+<p>以 J5 独立正转 12° 为例，M5 转 2.2267 圈，M6 补偿 0.0667 圈，使 J6 相对角保持不变。这里的耦合量是上述结构推算的模型值。手动、虚拟 PLC 和力矩点动均读取已执行角度。</p>
+<p>在线采用刚性、无损传动。令 A 为上述角度映射矩阵，电机角速度为 Aω，电机力矩为 A 的逆转置乘关节力矩，电机机械功率等于力矩乘角速度。等效电流以力矩常数折算，正负表示力矩方向。沿用 lab.json 的假设折算惯量，除以各轴总比平方获得电机惯量，再用 AᵀJₘA 计入关节动力学。没有电驱、热模型、传动损耗或电流限幅。logs 下的 CSV 记录六轴电机数值。</p>
+<h2>04　独立齿隙试验</h2>
+<p>选择轴后点击「齿隙试验」。试验冻结打开时的姿态和载荷，锁住其余轴，以关节空间质量矩阵的连杆对角项作为负载惯量。以平衡位置为原点，对折算后的电机惯量和负载惯量求解两组角位移与角速度。输入 0.32 秒正负半正弦力矩，余下时间自由衰减。结果不回写工作站。</p>
+<p>总空程的一半为单侧间隙。间隙内不传力，越界后按单侧弹簧阻尼传力，禁止受拉。J1–J6 的基准刚度依次为 170000、180000、100000、18000、11000、6000 N·m/rad，假设阻尼比 0.11。采用四阶 Runge–Kutta 和 12 kHz 步频。可修改齿隙与刚度倍数，重新计算并导出曲线。</p>
+<p>在项目初始姿态、空载、默认刚度时，J5 的零齿隙与 4 角分工况传递力矩峰值分别约为 0.71、2.67 N·m。它们仅说明这套参数的数值行为。未做轮齿逐面接触求解、弹性体应力分析或实机标定。</p>
+<p>运行 transmission_test.py 可生成 J5 时程 CSV。　<a href="service/Wrist.usd">独立 10 秒 USD 动画</a>　<a href="service/Wrist.sculta">Sculta 局部零件源文件</a></p>
+<p>若要核验原机，还需同硬件版本的传动剖面或齿数表、同步带节距与带轮齿数、六轴电机和关节成对采样，以及刚度、间隙和负载测量数据。</p></html>

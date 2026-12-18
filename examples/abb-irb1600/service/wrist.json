@@ -1,0 +1,342 @@
+{
+ "Case5_001": {
+  "group": "Case5",
+  "name": "电机后端盖"
+ },
+ "Case5_002": {
+  "group": "Case5",
+  "name": "电机座"
+ },
+ "Case5_003": {
+  "group": "Case5",
+  "name": "铜绕组"
+ },
+ "Case5_004": {
+  "group": "Case5",
+  "name": "铜绕组"
+ },
+ "Case5_005": {
+  "group": "Case5",
+  "name": "铜绕组"
+ },
+ "Case5_006": {
+  "group": "Case5",
+  "name": "铜绕组"
+ },
+ "Case5_007": {
+  "group": "Case5",
+  "name": "铜绕组"
+ },
+ "M5_008": {
+  "group": "M5",
+  "name": "转子"
+ },
+ "M5_009": {
+  "group": "M5",
+  "name": "电机轴"
+ },
+ "M5_010": {
+  "group": "M5",
+  "name": "磁极标记"
+ },
+ "M5_011": {
+  "group": "M5",
+  "name": "磁极标记"
+ },
+ "M5_012": {
+  "group": "M5",
+  "name": "磁极标记"
+ },
+ "M5_013": {
+  "group": "M5",
+  "name": "磁极标记"
+ },
+ "M5_014": {
+  "group": "M5",
+  "name": "主动带轮"
+ },
+ "M5_015": {
+  "group": "M5",
+  "name": "转向标记"
+ },
+ "Belt5_016": {
+  "group": "Belt5",
+  "name": "同步带包络"
+ },
+ "Index5_017": {
+  "group": "Index5",
+  "name": "带面运动标记"
+ },
+ "Tube_018": {
+  "group": "Tube",
+  "name": "从动带轮"
+ },
+ "Tube_019": {
+  "group": "Tube",
+  "name": "转向标记"
+ },
+ "Tube_020": {
+  "group": "Tube",
+  "name": "同轴外套管"
+ },
+ "Tube_021": {
+  "group": "Tube",
+  "name": "轴环"
+ },
+ "Tube_022": {
+  "group": "Tube",
+  "name": "轴环"
+ },
+ "Tube_023": {
+  "group": "Tube",
+  "name": "接口齿轮"
+ },
+ "Counter5_024": {
+  "group": "Counter5",
+  "name": "平行轴输入齿轮"
+ },
+ "Counter5_025": {
+  "group": "Counter5",
+  "name": "平行轴"
+ },
+ "Counter5_026": {
+  "group": "Counter5",
+  "name": "轴套"
+ },
+ "Carrier_027": {
+  "group": "Carrier",
+  "name": "支承外环"
+ },
+ "Counter5_028": {
+  "group": "Counter5",
+  "name": "轴套"
+ },
+ "Carrier_029": {
+  "group": "Carrier",
+  "name": "支承外环"
+ },
+ "Counter5_030": {
+  "group": "Counter5",
+  "name": "轴端销"
+ },
+ "Counter5_031": {
+  "group": "Counter5",
+  "name": "转向锥齿轮"
+ },
+ "Bevel5_032": {
+  "group": "Bevel5",
+  "name": "横轴锥齿轮"
+ },
+ "Bevel5_033": {
+  "group": "Bevel5",
+  "name": "摆动输入轴"
+ },
+ "Carrier_034": {
+  "group": "Carrier",
+  "name": "摆动等效减速级"
+ },
+ "Pitch_035": {
+  "group": "Pitch",
+  "name": "J5 摆动输出"
+ },
+ "Pitch_036": {
+  "group": "Pitch",
+  "name": "摆动指示臂"
+ },
+ "Pitch_037": {
+  "group": "Pitch",
+  "name": "摆动支臂"
+ },
+ "Pitch_038": {
+  "group": "Pitch",
+  "name": "支臂末端环"
+ },
+ "Case6_039": {
+  "group": "Case6",
+  "name": "电机后端盖"
+ },
+ "Case6_040": {
+  "group": "Case6",
+  "name": "电机座"
+ },
+ "Case6_041": {
+  "group": "Case6",
+  "name": "铜绕组"
+ },
+ "Case6_042": {
+  "group": "Case6",
+  "name": "铜绕组"
+ },
+ "Case6_043": {
+  "group": "Case6",
+  "name": "铜绕组"
+ },
+ "Case6_044": {
+  "group": "Case6",
+  "name": "铜绕组"
+ },
+ "Case6_045": {
+  "group": "Case6",
+  "name": "铜绕组"
+ },
+ "M6_046": {
+  "group": "M6",
+  "name": "转子"
+ },
+ "M6_047": {
+  "group": "M6",
+  "name": "电机轴"
+ },
+ "M6_048": {
+  "group": "M6",
+  "name": "磁极标记"
+ },
+ "M6_049": {
+  "group": "M6",
+  "name": "磁极标记"
+ },
+ "M6_050": {
+  "group": "M6",
+  "name": "磁极标记"
+ },
+ "M6_051": {
+  "group": "M6",
+  "name": "磁极标记"
+ },
+ "M6_052": {
+  "group": "M6",
+  "name": "主动带轮"
+ },
+ "M6_053": {
+  "group": "M6",
+  "name": "转向标记"
+ },
+ "Belt6_054": {
+  "group": "Belt6",
+  "name": "同步带包络"
+ },
+ "Index6_055": {
+  "group": "Index6",
+  "name": "带面运动标记"
+ },
+ "Core_056": {
+  "group": "Core",
+  "name": "从动带轮"
+ },
+ "Core_057": {
+  "group": "Core",
+  "name": "转向标记"
+ },
+ "Core_058": {
+  "group": "Core",
+  "name": "内传动轴"
+ },
+ "Core_059": {
+  "group": "Core",
+  "name": "轴环"
+ },
+ "Core_060": {
+  "group": "Core",
+  "name": "轴环"
+ },
+ "Core_061": {
+  "group": "Core",
+  "name": "接口齿轮"
+ },
+ "Counter6_062": {
+  "group": "Counter6",
+  "name": "平行轴输入齿轮"
+ },
+ "Counter6_063": {
+  "group": "Counter6",
+  "name": "平行轴"
+ },
+ "Counter6_064": {
+  "group": "Counter6",
+  "name": "轴套"
+ },
+ "Carrier_065": {
+  "group": "Carrier",
+  "name": "支承外环"
+ },
+ "Counter6_066": {
+  "group": "Counter6",
+  "name": "轴套"
+ },
+ "Carrier_067": {
+  "group": "Carrier",
+  "name": "支承外环"
+ },
+ "Counter6_068": {
+  "group": "Counter6",
+  "name": "轴端销"
+ },
+ "Counter6_069": {
+  "group": "Counter6",
+  "name": "转向锥齿轮"
+ },
+ "Bevel6_070": {
+  "group": "Bevel6",
+  "name": "横轴锥齿轮"
+ },
+ "Bevel6_071": {
+  "group": "Bevel6",
+  "name": "穿过摆动轴的横轴"
+ },
+ "Cross_072": {
+  "group": "Cross",
+  "name": "末级主动锥齿轮"
+ },
+ "Final_073": {
+  "group": "Final",
+  "name": "末级从动锥齿轮"
+ },
+ "Final_074": {
+  "group": "Final",
+  "name": "末级输入轴"
+ },
+ "Pitch_075": {
+  "group": "Pitch",
+  "name": "工具等效减速级"
+ },
+ "Tool_076": {
+  "group": "Tool",
+  "name": "工具输出轴"
+ },
+ "Tool_077": {
+  "group": "Tool",
+  "name": "工具法兰"
+ },
+ "Tool_078": {
+  "group": "Tool",
+  "name": "法兰标记"
+ },
+ "Carrier_079": {
+  "group": "Carrier",
+  "name": "J4 管轴支承"
+ },
+ "Carrier_080": {
+  "group": "Carrier",
+  "name": "支承标记"
+ },
+ "Carrier_081": {
+  "group": "Carrier",
+  "name": "J4 管轴支承"
+ },
+ "Carrier_082": {
+  "group": "Carrier",
+  "name": "支承标记"
+ },
+ "Carrier_083": {
+  "group": "Carrier",
+  "name": "J4 管轴支承"
+ },
+ "Carrier_084": {
+  "group": "Carrier",
+  "name": "支承标记"
+ },
+ "Carrier_085": {
+  "group": "Carrier",
+  "name": "J4 管轴剖面"
+ }
+}

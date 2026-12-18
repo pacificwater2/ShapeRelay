@@ -1,0 +1,4 @@
+numpy==2.2.6
+usd-core==26.11
+mcp==1.30.0
+Pillow==13.0.0

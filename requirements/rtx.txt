@@ -1,0 +1,6 @@
+numpy==2.2.6
+Pillow==12.1.1
+ovstage==0.4.0.1794520352
+ovrtx==0.7.0.1794596436
+ovui-widgets-app==0.3.1
+ovui-data-adapters-ovstage==0.3.1
