@@ -2,7 +2,20 @@
 
 [English](README.md) · [ABB IRB 1600 工程示例](examples/abb-irb1600/)
 
-用自然语言向 AI 描述零件，AI 通过 MCP 编写 Sculta 脚本，ShapeRelay 生成可继续编辑的 OpenUSD 场景，再交给 NVIDIA RTX 渲染。也可以跳过 AI，直接在命令行运行脚本。全流程无需启动 Blender。
+**用 [NVIDIA Omniverse](https://github.com/NVIDIA-Omniverse) 和 Sculta 在本地建模、渲染与仿真。**
+
+给 AI 助手一句指令，或在命令行运行脚本，ShapeRelay 就能用 Sculta 建模、生成可编辑的 OpenUSD 场景，再用 NVIDIA Omniverse 库渲染。AI 助手通过 MCP 调用这些功能，全程无需 Blender。
+
+## NVIDIA Omniverse 库
+
+| 库 | 在 ShapeRelay 中的用途 | 调用位置 |
+| --- | --- | --- |
+| [**OVStage**](https://github.com/NVIDIA-Omniverse/ovstage) | 加载 OpenUSD 场景，按时间更新腕部零件的姿态。 | [`rtx.py`](examples/abb-irb1600/rtx.py) |
+| [**OVRTX**](https://github.com/NVIDIA-Omniverse/ovrtx) | 从场景相机渲染 PNG 预览和交互画面。 | [`worker.py`](shaperelay/worker.py) |
+| [**OVPhysX**](https://nvidia-omniverse.github.io/PhysX/ovphysx/latest/ovphysx_overview.html) | 在 ABB 完整工作站中模拟工件的重力、接触和摩擦。 | [`physics.py`](examples/abb-irb1600/physics.py) |
+| [**OVUI**](https://github.com/NVIDIA-Omniverse/ovui) | 通过 `shaperelay.cmd view` 打开 USD 查看器，检查场景层级和属性。 | [`app.py`](shaperelay/app.py) |
+
+## 从脚本到渲染图
 
 | 第一版 | 修改指针角度和颜色 |
 | --- | --- |
@@ -26,6 +39,14 @@
 
 结果保存在 `_output/shaperelay/<任务编号>/`。其中 `asset.usd` 是可复用的零件，`model.usd` 包含相机和灯光，`model.sculta` 可以继续修改，`model.png` 是渲染结果。每次修改都会另存一版。
 
+**用 OVUI 查看场景**
+
+安装 RTX 环境后，将 `<job>` 换成命令输出中的任务编号。
+
+```powershell
+.\shaperelay.cmd view "_output\shaperelay\<job>\model.usd"
+```
+
 ## 让 Codex 调用
 
 ```powershell
@@ -40,10 +61,10 @@ MCP 使用标准输入输出。建模和渲染使用独立的 Python 环境，�
 
 ![腕部轴系](docs/wrist.png)
 
-安装渲染环境后，运行下面的命令即可看到 85 个示意零件组成的腕部轴系自动播放。鼠标拖动旋转，滚轮缩放，空格暂停。独立演示无需原厂 CAD。
+安装渲染环境后，运行下面的命令即可看到 85 个示意零件组成的腕部轴系自动播放。鼠标拖动旋转，滚轮缩放，空格暂停。独立演示使用 OVStage 和 OVRTX，无需 OVPhysX 或原厂 CAD。
 
 ```powershell
 .\.venv\Scripts\python.exe -X utf8 examples\abb-irb1600\wrist_demo.py
 ```
 
-[完整工作站的构建说明](examples/abb-irb1600/)包含透视、手动关节操作、仿真抓放和虚拟 PLC。内部齿轮与耦合关系为教学假设，不能用于实机控制。[第三方来源](NOTICE.md)
+[完整工作站的构建说明](examples/abb-irb1600/)包含透视、手动关节操作、OVPhysX 抓放仿真和虚拟 PLC。内部齿轮与耦合关系为教学假设，不能用于实机控制。[第三方来源](NOTICE.md)

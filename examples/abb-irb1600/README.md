@@ -4,6 +4,10 @@
 
 [项目首页 / ShapeRelay](../../README.md) · [传动参数与假设 / Transmission notes in Chinese](TRANSMISSION.html)
 
+这个示例展示了 **NVIDIA Omniverse** 库如何配合工作。独立演示用 **OVStage** 读取 85 个零件的 OpenUSD 动画，**OVRTX** 根据当前机位渲染画面。完整工作站还用 **OVPhysX** 模拟夹爪抓取和松开工件时的接触。
+
+This example combines **NVIDIA Omniverse** libraries. In the standalone demo, **OVStage** reads the OpenUSD animation for 85 parts and **OVRTX** renders the current camera view. The full workcell adds **OVPhysX** to simulate contact as the gripper picks up and releases a workpiece.
+
 ![腕部传动示意 · Standalone wrist](../../docs/wrist.png)
 
 ## 1. 独立腕部演示 · Standalone wrist
@@ -34,6 +38,10 @@ The [Sculta source](service/Wrist.sculta) defines 85 parts in their local group 
 The overall ratios come from the research arm in [Paes et al., Table 1](https://lirias.kuleuven.be/retrieve/aeab1c07-6c27-4cd9-a20e-58fb4754f53e#page=2). Dimensions, tooth counts and coupling in the J5 and J6 transmission are illustrative assumptions without OEM calibration.
 
 ## 2. 完整工作站 · Optional full workcell
+
+[物理仿真](physics.py)每秒推进 120 个仿真步。程序通过 OVStage 更新夹爪的碰撞几何位置，OVPhysX 根据重力、接触和摩擦计算工件的位姿。腕部齿轮按[传动关系](transmission.py)联动，未求解逐齿接触。
+
+The [physics simulation](physics.py) runs at 120 steps per simulated second. ShapeRelay updates the gripper collision shapes through OVStage. OVPhysX computes the workpiece pose under gravity, contact and friction. The wrist gears follow [kinematic relationships](transmission.py) without simulating individual tooth contacts.
 
 从 [ABB CAD 目录](https://new.abb.com/products/robotics/nl/onze-robots/articulated-robots/irb-1600)获取 X-145 IRC5 原始压缩包，按下表重命名，放入 `examples/abb-irb1600/cad/`。零件拆分依赖特定 STEP 版本，导入器会校验文件摘要。
 
