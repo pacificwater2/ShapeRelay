@@ -1,36 +1,48 @@
-# ABB IRB 1600 engineering study
+# ABB IRB 1600 · 腕部传动与整机仿真
 
-[ShapeRelay](../../README.md) · [中文首页](../../README.zh-CN.md) · [Transmission notes](TRANSMISSION.html)
+**Wrist transmission and workcell simulation**
 
-![Standalone Sculta wrist](../../docs/wrist.png)
+[项目首页 / ShapeRelay](../../README.md) · [传动参数与假设 / Transmission notes in Chinese](TRANSMISSION.html)
 
-## 1. Standalone wrist
+![腕部传动示意 · Standalone wrist](../../docs/wrist.png)
 
-Open [Wrist.usd](service/Wrist.usd) in an animation-capable OpenUSD viewer or use the interactive player. Run these commands from the **repository root** on Windows with uv installed.
+## 1. 独立腕部演示 · Standalone wrist
+
+想直接看齿轮、带轮和传动轴怎么动，可以在支持动画的 OpenUSD 查看器中打开 [Wrist.usd](service/Wrist.usd)。也可以安装 [uv](https://docs.astral.sh/uv/)，在 Windows 的**仓库根目录**运行以下命令启动 RTX 交互演示。无需原厂 CAD 或 PLC。
+
+To see the gears, pulleys and shafts in motion, open [Wrist.usd](service/Wrist.usd) in an animation-capable OpenUSD viewer. For the interactive RTX demo, install [uv](https://docs.astral.sh/uv/) and run these commands from the **repository root** on Windows. No vendor CAD or PLC is required.
 
 ```powershell
 .\setup.ps1
 .\.venv\Scripts\python.exe -X utf8 examples\abb-irb1600\wrist_demo.py
 ```
 
-The 10-second loop starts immediately. Drag to orbit, scroll to zoom, press Space to pause or R to restore the camera. This path needs no vendor CAD or PLC.
+启动后自动循环播放，每轮 10 秒。拖动旋转视角，滚轮缩放，空格暂停或继续，R 恢复初始机位。
 
-The [Sculta source](service/Wrist.sculta) defines 85 parts in local group frames. To change the shapes and rebuild the animation, edit `wrist_model.py`, then run the following with the modeling environment.
+The 10-second loop starts automatically. Drag to orbit, scroll to zoom, press Space to pause or resume, and press R to reset the camera.
+
+[Sculta 源文件](service/Wrist.sculta)用各组的局部坐标定义了 85 个零件。要修改几何形状，请编辑 `wrist_model.py` 并执行下方命令，重新生成零件、分组表和含 1,201 个采样时刻的 USD 动画。
+
+The [Sculta source](service/Wrist.sculta) defines 85 parts in their local group frames. Edit `wrist_model.py` and run the command below to rebuild the geometry, part map and USD animation with 1,201 time samples.
 
 ```powershell
 .\.model-env\Scripts\python.exe -X utf8 examples\abb-irb1600\build.py
 ```
 
-The generator writes the local geometry, part map and USD with 1,201 samples over 10 seconds. The illustrative J5/J6 shafts use model assumptions. Total ratios are drawn from the research arm described by [Paes et al., Table 1](https://lirias.kuleuven.be/retrieve/aeab1c07-6c27-4cd9-a20e-58fb4754f53e#page=2). The model does not establish OEM internal dimensions, tooth counts or production calibration.
+总减速比取自 [Paes 等人的研究样机，表 1](https://lirias.kuleuven.be/retrieve/aeab1c07-6c27-4cd9-a20e-58fb4754f53e#page=2)。J5、J6 轴系的内部尺寸、齿数和耦合方式为教学假设，未经原厂标定。
 
-## 2. Optional full workcell
+The overall ratios come from the research arm in [Paes et al., Table 1](https://lirias.kuleuven.be/retrieve/aeab1c07-6c27-4cd9-a20e-58fb4754f53e#page=2). Dimensions, tooth counts and coupling in the J5 and J6 transmission are illustrative assumptions without OEM calibration.
 
-Obtain the X-145 IRC5 archives from the [ABB IRB 1600 CAD catalog](https://new.abb.com/products/robotics/nl/onze-robots/articulated-robots/irb-1600). Place the original ZIP files in `examples/abb-irb1600/cad/`. The importer checks the archive digests because the split depends on these exact STEP revisions.
+## 2. 完整工作站 · Optional full workcell
 
-| ABB identifier | Local filename | Purpose |
+从 [ABB CAD 目录](https://new.abb.com/products/robotics/nl/onze-robots/articulated-robots/irb-1600)获取 X-145 IRC5 原始压缩包，按下表重命名，放入 `examples/abb-irb1600/cad/`。零件拆分依赖特定 STEP 版本，导入器会校验文件摘要。
+
+Obtain the X-145 IRC5 archives from the [ABB CAD catalog](https://new.abb.com/products/robotics/nl/onze-robots/articulated-robots/irb-1600). Rename the original ZIP files as shown and place them in `examples/abb-irb1600/cad/`. The importer verifies the archive digests because the split depends on these exact STEP revisions.
+
+| ABB 编号 · ID | 本地文件 · Filename | 用途 · Purpose |
 | --- | --- | --- |
-| 9AKK107045A3820 | `3820.zip` | Complete STEP reference |
-| 9AKK107045A3821 | `3821.zip` | Seven STEP groups |
+| 9AKK107045A3820 | `3820.zip` | 整机 STEP 参考模型 · Complete STEP reference |
+| 9AKK107045A3821 | `3821.zip` | 七个 STEP 运动组 · Seven STEP groups |
 
 ```powershell
 .\setup.ps1 -Workcell
@@ -38,12 +50,22 @@ Obtain the X-145 IRC5 archives from the [ABB IRB 1600 CAD catalog](https://new.a
 .\examples\abb-irb1600\Start-Demo.cmd
 ```
 
-The full build regenerates the fixture, gripper, [six illustrative drives](service/BOM.csv), collision geometry, local PhysX scene and playback data. It replaces generated outputs. For optional 30 Hz camera caches, close the viewer and run `.\.venv\Scripts\python.exe -X utf8 examples\abb-irb1600\demo_cache.py`.
+完整构建会重新生成并覆盖夹具、夹爪、[六组传动示意模型](service/BOM.csv)、碰撞几何、PhysX 场景和回放数据。如需生成 30 帧/秒的机位缓存，请先关闭查看器，再运行下方命令。
 
-The full viewer has Chinese controls. **整机** selects the whole arm, **外壳透视** controls X-ray blending, **高级控制** returns to the manual station and **自动演示** starts replay. The replay is separate from the workcell controller. The optional Modbus TCP simulator binds to loopback only. No physical robot, industrial safety function or hardware PLC is required or supported.
+The full build replaces generated fixtures, the gripper, [six illustrative drives](service/BOM.csv), collision geometry, the PhysX scene and replay data. To generate optional 30 fps camera caches, close the viewer and run the following command.
 
-## 中文说明
+```powershell
+.\.venv\Scripts\python.exe -X utf8 examples\abb-irb1600\demo_cache.py
+```
 
-只看腕部演示时，运行第一节的两条命令即可。也可以直接打开 [10 秒 USD 动画](service/Wrist.usd)。零件为独立建模的教学示意，内部尺寸、分级和耦合方式未经原厂验证。
+| 界面 · Control | 功能 | Action |
+| --- | --- | --- |
+| 整机 | 查看完整机械臂 | Show the entire arm |
+| 外壳透视 · X | 切换透视，拖动滑块调整透明度 | Toggle X-ray and adjust opacity with the slider |
+| 空格 · Space | 暂停或继续回放 | Pause or resume playback |
+| 高级控制 | 返回手动工作站 | Return to the manual station |
+| 自动演示 | 开始循环回放 | Start the replay loop |
 
-要使用整机、透视和虚拟 PLC，请按第二节的编号自行获取 ABB 的两份原始压缩包，按表格重命名后放入本目录的 `cad` 文件夹。在仓库根目录执行第二节的三条命令。完整构建会重新生成仿真文件。演示启动后自动循环，空格暂停，X 切换透视。「高级控制」进入独立手动工作站，虚拟 PLC 只使用本机回环地址。请勿将模型参数用于实机调试。
+回放独立于工作站控制器。虚拟 PLC 的 Modbus TCP 服务只绑定本机回环地址。本示例不控制实体设备，不提供工业安全功能。
+
+Replay is separate from the workcell controller. The virtual PLC's Modbus TCP server binds only to loopback. This example provides neither physical equipment control nor industrial safety functions.
