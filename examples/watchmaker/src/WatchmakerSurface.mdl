@@ -1,0 +1,100 @@
+// Independent material adaptation of public Nanolize Watchmaker procedural material parameters; see NOTICE.md.
+// No runtime MDL library is redistributed.
+mdl 1.7;
+import ::math::*;
+import ::state::*;
+import ::scene::*;
+import ::tex::*;
+import ::OmniSurface::OmniSurfaceBase::*;
+
+// Physical coordinates in mm, source grain ranges and micrometre relief.
+// A deterministic smooth value-noise approximation of source Blender Noise.
+// No image-based finishing. The two masks come from original code-generated data.
+float sat(float x)=math::clamp(x,0.f,1.f);
+float h3(float3 p)=let{
+ float v=math::sin(math::dot(p,float3(127.1f,311.7f,74.7f)))*43758.5453f;
+}in v-math::floor(v);
+float n3(float3 p)=let{
+ float3 i=math::floor(p); float3 f=p-i; float3 u=f*f*(float3(3.f)-2.f*f);
+ float a=math::lerp(h3(i),h3(i+float3(1,0,0)),u.x);
+ float b=math::lerp(h3(i+float3(0,1,0)),h3(i+float3(1,1,0)),u.x);
+ float c=math::lerp(h3(i+float3(0,0,1)),h3(i+float3(1,0,1)),u.x);
+ float d=math::lerp(h3(i+float3(0,1,1)),h3(i+float3(1,1,1)),u.x);
+}in math::lerp(math::lerp(a,b,u.y),math::lerp(c,d,u.y),u.z);
+float fb2(float3 p)=(n3(p)+.62f*n3(p*2.f+float3(17.2f))+.3844f*n3(p*4.f+float3(31.1f)))/2.0044f;
+float fb5(float3 p)=(fb2(p)*2.0044f+.238328f*n3(p*8.f+float3(24.2f))+.147763f*n3(p*16.f+float3(38.2f))+.091613f*n3(p*32.f+float3(71.2f)))/2.482104f;
+float3 coords_mm()=1000.f*state::transform_point(state::coordinate_internal,state::coordinate_object,state::position());
+float3 rotz(float3 p,float a)=float3(math::cos(a)*p.x-math::sin(a)*p.y,math::sin(a)*p.x+math::cos(a)*p.y,p.z);
+float fine_at(float3 p,float pitch,float angle,float stretch)=fb2(rotz(p,angle)*float3(1.f/stretch,1.f,.8f)*pitch);
+float ring_at(float3 p,float s)=.5f+.5f*math::sin(20.f*s*math::sqrt(p.x*p.x+p.y*p.y)+.544f*fb2(p*1.8f));
+float4 sample_mask(uniform texture_2d m,float2 uv)=tex::lookup_float4(m,uv,tex::wrap_repeat,tex::wrap_repeat,float2(0.f,1.f),float2(0.f,1.f),0.f);
+// Source satin('damas'): cross sunburst and turning microtexture. Original
+// source angular scales127/2, radial scales724/17563 per meter; convert radial to mm.
+float satin_at(float3 p)=let{
+ float az=math::atan2(p.y,p.x);float r=math::length(p);
+ float bands=fb2(float3(az*127.f,r*.724f,0.f));
+ float rings=fb2(float3(az*2.f,r*17.563f,0.f));
+}in math::lerp(bands,rings,.342f);
+float height_at(float3 p,float3 c,float pitch,float angle,float stretch,float bs,int turned)=.009f*(bs*fine_at(p,pitch,angle,stretch)+(turned==0 ? 0.f:(turned==2?.387f:.224f)*ring_at(c,turned==2?8.622f:11.82f)))+(turned==1?.014f*.52f*satin_at(p):0.f);
+export material Alloy(
+ uniform color base_color=color(.3f),
+ uniform color ramp_low=color(.18f),
+ uniform color ramp_high=color(.38f),
+ uniform float rough=.3f,
+ uniform float metal=.84f,
+ uniform float grain=1.f,
+ uniform float stretch=1.f,
+ uniform float coat=0.f,
+ uniform float pitch=21.f,
+ uniform float angle=0.f,
+ uniform float stain_mix=1.f,
+ uniform float bump_strength=.32f,
+ uniform int turned=0,
+ uniform float mask_strength=0.f,
+ uniform texture_2d patina=texture_2d(),
+ uniform float transmission=0.f,
+ uniform float ior=1.5f
+)=let{
+ float3 p=coords_mm();
+ float3 c=turned==2?scene::data_lookup_float3("HEART_TurnCentre",p):p;
+ float stains=grain>0.f?fb5(.412f*p):.5f;
+ float fine=grain>0.f?fine_at(p,pitch,angle,stretch):.5f;
+ float gm=sat((math::lerp(fine,stains,stain_mix)-.28f)/.41f);
+ color col0=grain>0.f?math::lerp(ramp_low,ramp_high,gm):base_color;
+ float satin=turned==1?satin_at(p):.5f;
+ color col=turned==1?col0*(.18f+.82f*satin):col0;
+ float gr=sat((.52f*fine+.48f*stains-.28f)/.44f);
+ float rf0=grain>0.f?math::lerp(rough+.19f*grain,math::max(.065f,rough-.15f*grain),gr):rough;
+ float rf=turned==1?math::lerp(.458f,.127f,sat((satin-.236f)/.534f)):rf0;
+ float2 uv=float2(p.x,p.y)*.015625f+.5f;
+ float4 mask=mask_strength>0.f?sample_mask(patina,uv):float4(0.f);
+ color col_mask=math::lerp(math::lerp(col,color(.043f,.029f,.017f),mask.x)*math::lerp(color(1.f),color(.57f,.495f,.396f),mask.y),color(.731f,.583f,.412f),mask.z);
+ float r_mask=math::lerp(math::lerp(math::lerp(rf,.67f,mask.x),.126f,mask.y),.173f,mask.z);
+ // Gradient of physical height, expressed in mm/mm before transformation.
+ float e=.003f;
+ float3 ex=float3(e,0.f,0.f),ey=float3(0.f,e,0.f),ez=float3(0.f,0.f,e);
+ float hh=grain>0.f?height_at(p,c,pitch,angle,stretch,bump_strength*grain,turned):0.f;
+ float3 gg=grain>0.f?float3(height_at(p+ex,c+ex,pitch,angle,stretch,bump_strength*grain,turned)-hh,
+                             height_at(p+ey,c+ey,pitch,angle,stretch,bump_strength*grain,turned)-hh,
+                             height_at(p+ez,c+ez,pitch,angle,stretch,bump_strength*grain,turned)-hh)/e:float3(0.f);
+ float2 ue=float2(e*.015625f,0.f),ve=float2(0.f,e*.015625f);
+ float3 sg=mask_strength>0.f?-.011f*.59f*mask_strength*float3(sample_mask(patina,uv+ue).z-mask.z,
+                                                               sample_mask(patina,uv+ve).z-mask.z,0.f)/e:float3(0.f);
+ float3 g=state::transform_vector(state::coordinate_object,state::coordinate_internal,gg+sg);
+ float3 n=state::normal();
+ float3 ns=math::normalize(n-(g-n*math::dot(n,g)));
+ float3 t=turned==0?state::texture_tangent_u(0):math::normalize(state::transform_vector(state::coordinate_object,state::coordinate_internal,float3(c.y,-c.x,.0001f)));
+ float3 u=state::texture_tangent_u(0),v=state::texture_tangent_v(0);
+ float ar=turned==0?0.f:math::atan2(math::dot(t,v),math::dot(t,u))/3.141592654f;
+}in ::OmniSurface::OmniSurfaceBase::OmniSurfaceBase(
+ diffuse_reflection_weight:1.f,diffuse_reflection_color:col_mask,
+ metalness:metal,specular_reflection_ior:ior,specular_reflection_weight:1.f,
+ specular_reflection_roughness:math::clamp(r_mask,.025f,.98f),
+ specular_reflection_anisotropy:turned==0?0.f:.87f,
+ specular_reflection_anisotropy_rotation:ar-math::floor(ar),
+ geometry_normal:ns,
+ coat_weight:coat,coat_roughness:.116f,
+ enable_specular_transmission:transmission>0.f,
+ specular_transmission_weight:transmission,
+ specular_transmission_color:base_color,thin_walled:false,
+ enable_opacity:false);

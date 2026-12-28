@@ -1,0 +1,12 @@
+# Local external sources, generated assets/stages, receipts and render frames
+/upstream/
+/assets/
+/build/
+/receipts/
+/scratch/
+/runs/
+/evidence/generated/
+/.test-deps/
+/.venv/
+**/__pycache__/
+*.pyc

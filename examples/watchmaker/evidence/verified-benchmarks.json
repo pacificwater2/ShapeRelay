@@ -1,0 +1,185 @@
+{
+  "scope": "Sanitized actual prior completed benchmarks and publication CPU build/test. No raw host receipts or device identifiers.",
+  "hardware": {
+    "gpu": "RTX 5090 Laptop GPU",
+    "reported_vram_MiB": 24463,
+    "cpu": "Intel Core Ultra 9 275HX",
+    "RAM_GiB": 160,
+    "OS": "Windows 11"
+  },
+  "software": {
+    "sculta": "0.4.7",
+    "ovstage": "0.4.0.1794520352",
+    "ovrtx": "0.7.0.1794596436",
+    "ffmpeg": "9.0.2",
+    "cpu_build": {
+      "python": "3.13.15",
+      "usd-core": "26.11",
+      "numpy": "2.2.6",
+      "scipy": "1.18.1",
+      "shapely": "2.1.2",
+      "Pillow": "13.0.0"
+    }
+  },
+  "source_revision": "069c75e3cdf15ff0638cf0b319ef4e1b5efcc05a",
+  "source_license_sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81",
+  "actual_cpu_rebuild": {
+    "structural_gate": "cpu-structural-pass-await-F60-visual",
+    "native_parts": 73,
+    "stock_assets": 4,
+    "stock_placements": 5,
+    "mesh_count": 79,
+    "vertices_F60": 725594,
+    "faces": 537492,
+    "materials": 63,
+    "motion_tracks": 13,
+    "all_material_subsets_partition": true,
+    "zero_missing_dependencies": true,
+    "dependency_count": 13,
+    "actual_dependency_hash_comparison_with_prior": {
+      "build/watchmaker-s3.usda": true,
+      "assets/stock-source-rings/Boite_argent_brass_ring/asset.usd": true,
+      "assets/stock-source-rings/Winding_central_washer_shared/asset.usd": true,
+      "assets/stock-source-rings/Winding_outer_ring_Rochet_54/asset.usd": true,
+      "assets/stock-source-rings/Winding_outer_ring_Roue_couronne_32/asset.usd": true,
+      "build/animation.usdc": false,
+      "build/geometry.usdc": false,
+      "build/looks.usda": true,
+      "build/s3-shot.usda": false,
+      "build/stock.usda": true,
+      "assets/materials/HEART_Oxydation.png": false,
+      "assets/materials/HEART_Sulfure.png": false,
+      "src/WatchmakerSurface.mdl": false
+    },
+    "root_1080_sha256": "4e715bebc0f4bb2a231c216f3e5809909cbeec39751cf109d1697841cb946272",
+    "root_4k_sha256": "957fd0166ebd7beb970ce282a885bba9bc27928218cd1f569974196df0144ded",
+    "geometry_author_elapsed_s": 5.7425672999816015,
+    "stock_profiles": {
+      "Winding_central_washer_shared": {
+        "requested_segments": 84,
+        "actual_angular_samples": 84,
+        "triangles": 1176,
+        "profile_max_error_mm": 3.0728744947108834e-07,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0
+      },
+      "Winding_outer_ring_Rochet_54": {
+        "requested_segments": 128,
+        "actual_angular_samples": 128,
+        "triangles": 1792,
+        "profile_max_error_mm": 4.995596505716872e-07,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0
+      },
+      "Winding_outer_ring_Roue_couronne_32": {
+        "requested_segments": 128,
+        "actual_angular_samples": 128,
+        "triangles": 1792,
+        "profile_max_error_mm": 4.273812265869907e-07,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0
+      },
+      "Boite_argent_brass_ring": {
+        "requested_segments": 225,
+        "actual_angular_samples": 225,
+        "triangles": 3150,
+        "profile_max_error_mm": 1.151832933362688e-06,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0
+      }
+    }
+  },
+  "publication_tests": {
+    "stock_app_GPU_run_protocol_only": {
+      "resolution_1080": "PASS, native product validated, three source frames requested via 2+1 protocol chunks, one worker, no GPU render",
+      "resolution_4k": "PASS, native product validated, three source frames requested via 2+1 protocol chunks, one worker, no GPU render"
+    },
+    "CPU_finish_existing_actual_1080_prefix": {
+      "native_source_frames": [
+        1,
+        24
+      ],
+      "decoded_unique_frames": 24,
+      "fps": "24/1",
+      "duration_s": 1.0,
+      "grade": "raw native LDR, no new GPU or invented input"
+    },
+    "new_public_wrapper_actual_GPU_rerender": false,
+    "external_AgX_bake_retested": false,
+    "new_per_frame_checkpoint_GPU_execution_retested": false
+  },
+  "prior_completed_benchmarks": {
+    "1080p": {
+      "resolution": [
+        1920,
+        1080
+      ],
+      "frames": 120,
+      "fps": 24,
+      "target_spp": 64,
+      "guard_s": 444.634073,
+      "warm_timed_frames": 118,
+      "warm_mean_s": 3.451708,
+      "peak_vram_mib": 5309,
+      "peak_temp_c": 60,
+      "mean_sampled_gpu_utilization_pct": 94.71,
+      "decoded_unique_frames": 120,
+      "render_phase_time_sum_s": 563.429,
+      "timing_scope": "sum of render, CPU grade and encode/verify phases, not unified wall-clock",
+      "master_bytes": 13468013,
+      "master_sha256": "d8d9f457d8cf0a524b6094607ba2078a0f66faf60c2601b9d0a78e899c60f314"
+    },
+    "4K": {
+      "resolution": [
+        3840,
+        2160
+      ],
+      "frames": 120,
+      "fps": 24,
+      "target_spp": 64,
+      "guard_observed_lower_bound_s": 1755.705267,
+      "warm_timed_frames": 114,
+      "warm_mean_s": 13.696594,
+      "peak_vram_mib": 7979,
+      "peak_temp_c": 62,
+      "mean_sampled_gpu_utilization_pct": 96.73,
+      "decoded_unique_frames": 120,
+      "actual_hdr_shape": [
+        2160,
+        3840,
+        4
+      ],
+      "actual_hdr_dtype": "float16",
+      "overlapped_CPU_grade_active_s": 928.354828,
+      "master_finalize_s": 19.187348,
+      "master_bytes": 41198836,
+      "master_sha256": "02af0b3a9b2c1f3ce72ac8741c58269f980bd5aa3f80f71d793a90a035d380ed",
+      "restart": {
+        "canary_1_3_s": 70.931895,
+        "interrupted_segment_last_guard_observation_s": 832.539306,
+        "durable_committed_frames_4_57": 54,
+        "verified_completed_saved_pairs_58_60": 3,
+        "individual_timing_iterations_clock_measurement_recovered_58_60": "unknown; original worker checked convergence + clock before save; exclude from time averages",
+        "resumed_source_frames": [
+          61,
+          120
+        ],
+        "resumed_guard_s": 852.234066,
+        "duplicate_valid_frames_rerendered": 0
+      },
+      "native4k_downsample_F1_display_MAE": 0.019326918,
+      "native4k_downsample_F1_display_PSNR_dB": 29.522268,
+      "independent_restart_boundary_common480x270_MAE": [
+        0.02061,
+        0.01939,
+        0.02835
+      ],
+      "boundary_actual1080_MAE": [
+        0.02129,
+        0.02034,
+        0.02863
+      ]
+    },
+    "timing_note": "No authorship, heterogeneous GPU-hours, file transfer, disconnected waiting or overlapped CPU activity mislabeled as GPU wall. No comparison with original 15-second film. Target sample count is authored and convergence checked, not a measured per-pixel count."
+  }
+}

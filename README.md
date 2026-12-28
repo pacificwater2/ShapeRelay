@@ -250,3 +250,7 @@ ShapeRelay 是独立项目。文中引用 ABB、NVIDIA、Blender 与 Sculta 的�
 - 仓库不含 ABB CAD 压缩包、拆分出的实体、由原厂 CAD 生成的整机网格或渲染缓存。请另行取得 CAD 并遵守供应商条款。独立腕部是为示例自行创建的 Sculta 示意模型。
 
 ShapeRelay 原创代码暂未指定通用许可证。
+
+## Watchmaker S3 原生精密机械表
+
+[Watchmaker S3 示例](examples/watchmaker/README.md)：独立程序化机芯重建，实际原生 OVRTX PathTracing 输出 1080p 与 4K 五秒／120 帧。源与可复现代码、真实测试数据、断点恢复说明均单独维护；不含官方影片、音频、运行库或生成的大文件。

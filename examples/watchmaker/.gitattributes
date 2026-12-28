@@ -1,0 +1,3 @@
+UPSTREAM-LICENSE.txt text eol=lf
+upstream-manifest.json text eol=lf
+models/stock/*.sculta text eol=lf

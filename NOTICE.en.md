@@ -10,3 +10,5 @@ ShapeRelay is an independent project. References to ABB, NVIDIA, Blender and Scu
 - The ABB CAD archives, extracted solids, derived full workcell meshes and frame caches are excluded. Obtain source CAD separately and observe the supplier's terms. The standalone wrist is an illustrative Sculta model created for this example.
 
 No general license has been selected for the original ShapeRelay code yet.
+
+- The Watchmaker S3 example is an independent adaptation of NVIDIA Research Nanolize, pinned Apache-2.0 `code2video-watchmaker` commit `069c75e3cdf15ff0638cf0b319ef4e1b5efcc05a`. No upstream source, original images/film/audio, external OCIO config/LUT or runtime binaries are bundled. See [example provenance and changes](examples/watchmaker/NOTICE.md) and the [full upstream license](examples/watchmaker/UPSTREAM-LICENSE.txt). This does not select or change a repository-wide license.

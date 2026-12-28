@@ -1,0 +1,49 @@
+{
+  "repo": "https://github.com/NVlabs/nanolize",
+  "branch": "code2video-watchmaker",
+  "revision": "069c75e3cdf15ff0638cf0b319ef4e1b5efcc05a",
+  "license": "Apache-2.0",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 11432,
+      "sha256": "4f321b887d0350e672e06c8a8bc85cff17ee2d1f3c360617079041ceee324c81"
+    },
+    {
+      "path": "scenes/show_watchmaker/base.py",
+      "bytes": 18702,
+      "sha256": "bd6d38227deffd89d3c3283d4faed278344eab15492560d5032e59569a930408"
+    },
+    {
+      "path": "scenes/show_watchmaker/region_heart.py",
+      "bytes": 127552,
+      "sha256": "f31a7d2afaeda57f9714fb3bbe7a66279627f38ad63b1412625cd2a92b33be76"
+    },
+    {
+      "path": "scenes/show_watchmaker/region_lamp.py",
+      "bytes": 72331,
+      "sha256": "a7b5b69ccacecba7bfe9db5c4e2bdc86e0cb766c66f7cf9ee1c538aa6202100a"
+    },
+    {
+      "path": "scenes/show_watchmaker/look.py",
+      "bytes": 12810,
+      "sha256": "fc53eabaa953fb689c0f2f53a962cf996e591d955667a1fd9fcb4a98257eefa6"
+    },
+    {
+      "path": "scenes/show_watchmaker/shot_s3.py",
+      "bytes": 10000,
+      "sha256": "553788dd96edf9914f6a3f5c76fd64cfbb769aeeaec6fba38ece94a9298c0e14"
+    },
+    {
+      "path": "scenes/show_watchmaker/contracts.json",
+      "bytes": 2488,
+      "sha256": "71323141de3078731b6c27dfaaf5fd844a8864eda6394f3f8a1c7fda65608c0c"
+    },
+    {
+      "path": "reference/show_watchmaker/edit.json",
+      "bytes": 555,
+      "sha256": "d54d3deb01a65bd29802487e9bce039b4216164ba78a44ccce9d0f5ad588bcf9"
+    }
+  ],
+  "note": "External original sources intentionally not vendored. Verify pinned exact bytes before restricted numerical source evaluation."
+}
