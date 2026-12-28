@@ -35,7 +35,7 @@ def render(job):
   if hdr is not None:
    assert np.issubdtype(hdr.dtype,np.floating) and hdr.ndim==3 and hdr.shape[2] in (3,4),(hdr.dtype,hdr.shape);h=out/f'F{f:04d}.npy';np.save(h,hdr,allow_pickle=False);row['hdr_sha256']=hashlib.sha256(hdr.tobytes()).hexdigest();row['hdr_file_sha256']=hashlib.sha256(h.read_bytes()).hexdigest();row['hdr_size_bytes']=h.stat().st_size;row['hdr_dtype']=str(hdr.dtype);row['hdr_range']=[float(hdr.min()),float(hdr.max())]
   # Durable per-frame receipt after both native files are complete. This is a hardening after the measured 4K restart, not a claimed prior benchmark.
-  row['session_uuid']=session['uuid'];row['stage_sha256']=session['stage_sha256'];row['resolution']=[width,height];receipt=out/f'F{f:04d}.receipt.json';tmp=receipt.with_suffix('.tmp');assert not receipt.exists() and not tmp.exists();tmp.write_text(json.dumps(row,indent=2));os.replace(tmp,receipt)
+  row['session_uuid']=session['uuid'];row['stage_sha256']=session['stage_sha256'];row['closure_sha256']=session['dependency_closure']['closure_sha256'];row['resolution']=[width,height];receipt=out/f'F{f:04d}.receipt.json';tmp=receipt.with_suffix('.tmp');assert not receipt.exists() and not tmp.exists();tmp.write_text(json.dumps(row,indent=2));os.replace(tmp,receipt)
   return row
  pending=[];done=[]
  for f in range(first,first+n):

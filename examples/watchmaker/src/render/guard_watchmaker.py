@@ -1,4 +1,4 @@
-"""Bounded machine-wide GPU lease for new Watchmaker project. Own-process job object only; all renderer writes local scratch. No old assets, no source installation changes."""
+"""Bounded cooperative GPU lease (per-user by default) for new Watchmaker project. Own-process job object only; all renderer writes local scratch. No old assets, no source installation changes."""
 import argparse,ctypes,ctypes.wintypes as w,datetime,json,msvcrt,os,shutil,subprocess,sys,time
 from pathlib import Path
 P=Path(__file__).resolve().parent;EXAMPLE=P.parents[1];REPO=EXAMPLE.parents[1]

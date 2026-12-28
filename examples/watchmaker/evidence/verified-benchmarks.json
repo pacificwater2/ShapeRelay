@@ -106,7 +106,25 @@
     },
     "new_public_wrapper_actual_GPU_rerender": false,
     "external_AgX_bake_retested": false,
-    "new_per_frame_checkpoint_GPU_execution_retested": false
+    "new_per_frame_checkpoint_GPU_execution_retested": false,
+    "full_dependency_provenance": {
+      "synthetic_CPU_regression": "PASS: changed real dependency sublayer or asset changes fingerprint despite unchanged root bytes; mismatched LUT/config or missing old receipt rejected; no GPU",
+      "actual_new_vs_prior_1080_same_root_sha_different_closure": true,
+      "new_stage_fingerprints": {
+        "1080": {
+          "closure_sha256": "a04b1494b28c6ad5e00ccf4ee07bf94bd701241073eb8345e64f7fd15556fe4d",
+          "dependencies": 13,
+          "protocol_check": "PASS without GPU"
+        },
+        "4k": {
+          "closure_sha256": "f8f7b7b22b0b374775a03aab88b544d5af5758186fa8aa130f2c329353aa3860",
+          "dependencies": 14,
+          "protocol_check": "PASS without GPU"
+        }
+      },
+      "old_prior_actual_closure_sha256": "d8201ad23fe20ecbde4036a26c414d54c988b87d49da55031506481c95c8cf98",
+      "previous_raw_24_finish_test_scope": "earlier CPU-only wrapper before full closure hardening (historical raw receipts lack the new fingerprint); current release deliberately rejects those old root-only receipts"
+    }
   },
   "prior_completed_benchmarks": {
     "1080p": {
