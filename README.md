@@ -4,6 +4,16 @@
 
 用 NVIDIA Omniverse 渲染和仿真 OpenUSD 场景。通过 MCP 让 AI 助手建模、调整机位、生成图像，或从命令行直接运行。几何建模由 Sculta 完成，全程无需 Blender。
 
+## Watchmaker S3 原生精密机械表
+
+[![Watchmaker S3 实际 5 秒动态预览（640 × 360，12 fps）](examples/watchmaker/previews/Watchmaker-S3-5s-preview.gif)](examples/watchmaker/previews/Watchmaker-S3-1080p24-5s.mp4)
+
+[观看／下载原始 1080p24 五秒影片（MP4）](examples/watchmaker/previews/Watchmaker-S3-1080p24-5s.mp4)
+
+表壳车削零件由 Sculta 构建，精密机芯以程序化 OpenUSD 几何和机构动画重建，使用原生 OVRTX PathTracing 渲染，不使用 Blender 或 Cycles。实测 1080p 与 4K 均为五秒／120 帧。 [复现步骤、源与真实基准](examples/watchmaker/README.md)。独立改编，不包含官方原片或音频。
+
+## ABB IRB 1600 机械臂演示
+
 https://github.com/user-attachments/assets/4221dbbd-d954-48b9-a06b-fcb731eaa4dd
 
 ABB IRB 1600 从 A 台夹起 1.25 kg 工件，送到 B 台后松爪。右侧两个特写透过半透明外壳，同步展示传动轴和腕端齿轮。画面来自 OVPhysX 抓放轨迹，齿轮按运动学模型联动。
@@ -63,12 +73,6 @@ codex mcp add shaperelay -- "$PWD\.model-env\Scripts\python.exe" -X utf8 "$PWD\s
 | ![橙色指针](docs/dial.png) | ![蓝色指针](docs/blue.png) |
 
 用 `sculta_spec` 查询建模语法，`model_render` 执行脚本并渲染，`model_source` 按任务编号取回脚本与机位。渲染进程空闲 120 秒后退出，也可用 `release_gpu` 立即释放。请只运行可信脚本。
-
-## Watchmaker S3 原生精密机械表
-
-[Watchmaker S3 示例](examples/watchmaker/README.md)：独立程序化机芯重建，实际原生 OVRTX PathTracing 输出 1080p 与 4K 五秒／120 帧。源与可复现代码、真实测试数据、断点恢复说明均单独维护；不含官方影片、音频、运行库或生成的大文件。
-
-[![Watchmaker S3 实际渲染第 60 帧（预览）](examples/watchmaker/evidence/native-F60-preview.jpg)](examples/watchmaker/README.md)
 
 ## ABB IRB 1600 机械臂工作站
 

@@ -4,6 +4,16 @@
 
 Render and simulate OpenUSD scenes with NVIDIA Omniverse. Use an AI assistant over MCP or the command line to build models, adjust cameras and render images locally. Sculta handles geometry. No Blender installation is required.
 
+## Watchmaker S3 native macro example
+
+[![Watchmaker S3 actual five-second animated preview (640 × 360, 12 fps)](examples/watchmaker/previews/Watchmaker-S3-5s-preview.gif)](examples/watchmaker/previews/Watchmaker-S3-1080p24-5s.mp4)
+
+[Watch / download the original five-second 1080p24 film (MP4)](examples/watchmaker/previews/Watchmaker-S3-1080p24-5s.mp4)
+
+Sculta builds the turned watch components; procedural OpenUSD geometry and mechanism animation reconstruct the intricate movement. Native OVRTX PathTracing renders it without Blender or Cycles. Measured 1080p and 4K outputs are both five seconds / 120 frames. [Reproduction, source and measured benchmarks](examples/watchmaker/README.en.md). Independent adaptation; no official source film or soundtrack included.
+
+## ABB IRB 1600 workcell demonstration
+
 https://github.com/user-attachments/assets/4221dbbd-d954-48b9-a06b-fcb731eaa4dd
 
 An ABB IRB 1600 picks up a 1.25 kg part at A and releases it at B. Two synchronized close-ups reveal the shafts and wrist gears through the translucent housing. The transfer follows an OVPhysX trajectory. The gears follow a kinematic model.
@@ -63,12 +73,6 @@ codex mcp add shaperelay -- "$PWD\.model-env\Scripts\python.exe" -X utf8 "$PWD\s
 | ![Orange pointer](docs/dial.png) | ![Blue pointer](docs/blue.png) |
 
 Use `sculta_spec` to inspect the modeling syntax, `model_render` to build and render, and `model_source` to recover the script and camera by job ID. The renderer exits after 120 idle seconds. Use `release_gpu` to stop it sooner. Run only trusted scripts.
-
-## Watchmaker S3 native macro example
-
-[Watchmaker S3](examples/watchmaker/README.en.md): an independent procedural watch-movement recreation with measured native OVRTX PathTracing at 1080p and 4K, 120 frames / five seconds. Source preparation, reproducible CPU stage building, render checks, verified restart and measured benchmarks are scoped to the example. No upstream film/audio, runtime binary or large generated output bundled.
-
-[![Watchmaker S3 actual rendered frame 60 (preview)](examples/watchmaker/evidence/native-F60-preview.jpg)](examples/watchmaker/README.en.md)
 
 ## ABB IRB 1600 robot workcell
 
