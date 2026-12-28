@@ -64,6 +64,12 @@ codex mcp add shaperelay -- "$PWD\.model-env\Scripts\python.exe" -X utf8 "$PWD\s
 
 Use `sculta_spec` to inspect the modeling syntax, `model_render` to build and render, and `model_source` to recover the script and camera by job ID. The renderer exits after 120 idle seconds. Use `release_gpu` to stop it sooner. Run only trusted scripts.
 
+## Watchmaker S3 native macro example
+
+[Watchmaker S3](examples/watchmaker/README.en.md): an independent procedural watch-movement recreation with measured native OVRTX PathTracing at 1080p and 4K, 120 frames / five seconds. Source preparation, reproducible CPU stage building, render checks, verified restart and measured benchmarks are scoped to the example. No upstream film/audio, runtime binary or large generated output bundled.
+
+[![Watchmaker S3 actual rendered frame 60 (preview)](examples/watchmaker/evidence/native-F60-preview.jpg)](examples/watchmaker/README.en.md)
+
 ## ABB IRB 1600 robot workcell
 
 ### Try the standalone wrist
@@ -250,7 +256,3 @@ ShapeRelay is an independent project. References to ABB, NVIDIA, Blender and Scu
 - The ABB CAD archives, extracted solids, derived full workcell meshes and frame caches are excluded. Obtain source CAD separately and observe the supplier's terms. The standalone wrist is an illustrative Sculta model created for this example.
 
 No general license has been selected for the original ShapeRelay code yet.
-
-## Watchmaker S3 native macro example
-
-[Watchmaker S3](examples/watchmaker/README.en.md): an independent procedural watch-movement recreation with measured native OVRTX PathTracing at 1080p and 4K, 120 frames / five seconds. Source preparation, reproducible CPU stage building, render checks, verified restart and measured benchmarks are scoped to the example. No upstream film/audio, runtime binary or large generated output bundled.
